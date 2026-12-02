@@ -77,13 +77,13 @@ export function SectorTabs({ items, scenes }: { items: SectorItem[]; scenes: Rea
       </div>
 
       {/* all scenes stay mounted and crossfade, so switching never reloads the animation */}
-      <div className="relative order-first min-h-[240px] overflow-hidden bg-[#0A1624] sm:min-h-[320px] lg:order-none lg:col-span-7 lg:min-h-[460px]">
+      <div className="relative order-first min-h-[240px] overflow-hidden bg-[#EAF2F9] sm:min-h-[320px] lg:order-none lg:col-span-7 lg:min-h-[460px] dark:bg-[#0C1724]">
         {scenes.map((scene, i) => (
           <div key={i} aria-hidden={i !== active} className={`absolute inset-0 transition-opacity duration-500 ease-out ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             {scene}
           </div>
         ))}
-        <span className="absolute bottom-4 left-5 font-mono text-label-sm uppercase tracking-[0.2em] text-white/50">
+        <span className="absolute bottom-4 left-5 font-mono text-label-sm uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
           {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
       </div>
