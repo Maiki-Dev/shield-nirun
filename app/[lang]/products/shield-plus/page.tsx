@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, MoveUpRight } from "lucide-react";
 import { PillButton } from "@/components/ui/pill-button";
 import { productsContent } from "@/lib/content/products";
+import { aboutContent } from "@/lib/content/about";
+import { companyStatement } from "@/lib/content/home";
 import { alternates, localize, tr, type Lang } from "@/lib/i18n";
 
 type Props = { params: { lang: Lang } };
@@ -23,11 +25,15 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ShieldPlusPage({ params }: Props) {
   const { lang } = params;
   const t = tr(lang);
-  const { PARKING, HOA } = productsContent(lang);
+  // All copy on this page comes from Shield Nirun's own materials: the company statement,
+  // the official mission (About), the product brochures and the Products page.
+  const { PARKING, HOA, HARDWARE } = productsContent(lang);
+  const { MISSION } = aboutContent(lang);
   const highlights = [
-    t("Холбогдсон технологи", "Connected technology"),
-    t("Нэгдсэн удирдлага", "Unified management"),
-    t("Тасралтгүй дэмжлэг", "Ongoing support"),
+    t("Ухаалаг зогсоол", "Smart parking"),
+    t("СӨХ-ийн систем", "HOA system"),
+    t("AI камер & дрон", "AI cameras & drones"),
+    t("Биет хамгаалалт", "On-site security"),
   ];
 
   return (
@@ -46,19 +52,16 @@ export default function ShieldPlusPage({ params }: Props) {
           <div className="max-w-4xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-label-sm font-bold uppercase tracking-[0.2em] text-brand-light backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-light shadow-[0_0_14px_#00C2FF]" />
-              {t("Нэг экосистем · Нэг зорилго", "ONE ECOSYSTEM · ONE PURPOSE")}
+              {t("Shield Nirun-ий шинэ брэнд", "SHIELD NIRUN’S NEW BRAND")}
             </span>
             <h1 className="mt-8 text-[clamp(4rem,13vw,10rem)] font-extrabold leading-[0.76] tracking-[-0.09em]" aria-label="Shield Plus">
               SHIELD<span className="text-[#E5243B]">+</span>
             </h1>
             <p className="mt-8 max-w-2xl text-[clamp(1.5rem,3.8vw,2.7rem)] font-medium leading-[1.14] tracking-[-0.035em] text-white/90">
-              {t("Технологи, хамгаалалт, өдөр тутмын амьдрал — нэг цогц шийдэл.", "Technology, security and everyday life — working as one.")}
+              {t("Shield Nirun-ий бүх шийдэл — нэг нэрийн дор.", "Every Shield Nirun solution, under one name.")}
             </p>
             <p className="mt-5 max-w-xl text-body-lg text-slate-300">
-              {t(
-                "Орон сууц, байгууллага, олон нийтийн орчныг илүү ухаалаг, илүү холбогдсон болгох Shield Nirun-ий нэгдсэн шийдлүүд.",
-                "A connected suite of Shield Nirun solutions to make residential communities, businesses and shared spaces work smarter.",
-              )}
+              {t(`Манай байгууллага ${companyStatement(lang)}.`, `We ${companyStatement(lang)}.`)}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#film" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-label-lg font-bold text-navy transition-colors hover:bg-brand-light">
@@ -84,15 +87,12 @@ export default function ShieldPlusPage({ params }: Props) {
           <div className="grid overflow-hidden rounded-[30px] border border-white/10 bg-[#0C1724] shadow-[0_36px_100px_-40px_rgba(0,0,0,0.8)] lg:grid-cols-[0.72fr_1.28fr]">
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-12">
               <div>
-                <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-brand-light">{t("Брэндийн кино", "BRAND FILM")}</span>
-                <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
-                  {t("Илүү ухаалаг орчныг хамтдаа бүтээе.", "Let’s build a smarter place to live.")}
+                <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-brand-light">{t("Танилцуулга видео", "INTRODUCTION VIDEO")}</span>
+                <h2 className="mt-5 text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+                  {MISSION.title}
                 </h2>
                 <p className="mt-5 text-body-md leading-relaxed text-slate-400">
-                  {t(
-                    "Shield+ бол тус тусдаа ажилладаг төхөөрөмжүүд биш. Хүмүүс, технологи, үйлчилгээг нэг зорилгын төлөө холбох арга юм.",
-                    "Shield+ is more than a collection of separate products. It brings people, technology and services together around one shared goal.",
-                  )}
+                  {MISSION.paragraphs[0]}
                 </p>
               </div>
               <span className="mt-8 font-mono text-label-sm tracking-[0.18em] text-white/40">SHIELD NIRUN · ULAANBAATAR</span>
@@ -112,19 +112,21 @@ export default function ShieldPlusPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#F1F4F9] py-24 text-ink sm:py-32">
+      {/* Theme-aware background: the text below uses theme tokens (ink/muted/accent), so the background must flip with them */}
+      <section className="bg-sheet py-24 text-ink sm:py-32">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
             <div>
               <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-accent">{t("Нэг нэрийн дор", "ALL UNDER ONE NAME")}</span>
-              <h2 className="mt-4 max-w-xl text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.06em]">
-                {t("Бүгд илүү сайн ажиллана.", "Everything works better together.")}
+              <h2 className="mt-4 max-w-xl text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-ink">
+                {t("Зогсоол ба СӨХ-ийн ажил — нэг системд.", "Parking and HOA operations, in one system.")}
               </h2>
             </div>
+            {/* Wording taken from the Smart Parking and SHIELD+ HOA brochures (public/files) */}
             <p className="max-w-2xl pb-1 text-body-lg text-muted">
               {t(
-                "Зогсоолын хөдөлгөөнөөс эхлээд оршин суугчийн хүсэлт, төлбөр, хамгаалалтын хяналт хүртэлх үйл явцыг уялдуулж, удирдлагад нэг ойлгомжтой зураглалыг бий болгоно.",
-                "Connect the everyday flow of a place—from parking and resident requests to payments and security—so teams can manage it with a clearer, more complete view.",
+                "Камер машины дугаарыг таньж бүртгэнэ, жолооч QPay-аар төлж, хаалт автоматаар нээгдэнэ. Оршин суугч нэхэмжлэл, хүсэлт, зарлалаа гар утаснаасаа харж, СӨХ байр, тоот, санхүүгээ нэг самбараас удирдана.",
+                "Cameras recognise and log each plate, drivers pay with QPay and the barrier opens automatically. Residents see invoices, requests and announcements on their phone, while the HOA manages buildings, units and finances from one dashboard.",
               )}
             </p>
           </div>
@@ -160,23 +162,19 @@ export default function ShieldPlusPage({ params }: Props) {
         <div className="container-x relative">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
-              <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-brand-light">{t("Суурь нь найдвартай", "BUILT ON A STRONG FOUNDATION")}</span>
+              <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-brand-light">{t("Техник хангамж", "HARDWARE")}</span>
               <h2 className="mt-4 text-[clamp(2.4rem,5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
-                {t("Зөвхөн ухаалаг биш. Найдвартай.", "Not just smart. Dependable.")}
+                {t("Тасралтгүй ажиллах дэд бүтэц", "Infrastructure that keeps running")}
               </h2>
               <p className="mt-5 max-w-lg text-body-lg text-slate-400">
-                {t("Хэрэгцээнд тохирсон техник хангамж, зөв суурилуулалт, бодит хүмүүсийн дэмжлэгээр шийдэл өдөр бүр найдвартай ажиллана.", "Thoughtful hardware, careful installation and support from real people help keep each solution reliable day after day.")}
+                {t("Интернэт тасрах, цахилгаан унах үед ч ажиллах баталгаат суурь.", "A dependable foundation that keeps working through internet and power outages.")}
               </p>
               <Link href={localize(lang, "/products#hardware")} className="mt-7 inline-flex items-center gap-2 text-label-lg font-bold text-brand-light hover:text-white">
                 {t("Техник хангамж үзэх", "Explore the infrastructure")} <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                { title: t("Холболт", "Connectivity"), text: t("Системүүдийг нэгтгэх дэд бүтэц.", "Infrastructure that brings systems together."), image: "/images/site/hw-server.webp" },
-                { title: t("Тасралтгүй ажиллагаа", "Continuity"), text: t("Тогтвортой ажиллахад зориулсан тоног төхөөрөмж.", "Equipment chosen for dependable operation."), image: "/images/site/hw-ups.webp" },
-                { title: t("Хяналт", "Protection"), text: t("Орчны аюулгүй байдлыг дэмжих шийдэл.", "Solutions that support safer shared spaces."), image: "/images/site/hw-security.webp" },
-              ].map((item) => (
+              {HARDWARE.map((h) => ({ title: h.title, text: h.foot, image: h.image })).map((item) => (
                 <article key={item.title} className="overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.035]">
                   <img src={item.image} alt="" loading="lazy" className="h-44 w-full object-cover opacity-85" />
                   <div className="p-5">
@@ -193,9 +191,9 @@ export default function ShieldPlusPage({ params }: Props) {
       <section className="bg-[linear-gradient(120deg,#00C2FF_0%,#00A3C9_48%,#0B5F7E_100%)] px-5 py-20 text-white sm:px-8 sm:py-24">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
-            <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-white/75">{t("Дараагийн алхам", "THE NEXT STEP")}</span>
+            <span className="text-label-sm font-bold uppercase tracking-[0.2em] text-white/75">{t("Уулзалт товлох", "BOOK A MEETING")}</span>
             <h2 className="mt-4 max-w-2xl text-[clamp(2.3rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
-              {t("Танай орчинд Shield+ ямар боломж нээх вэ?", "What could Shield+ make possible for your place?")}
+              {t("Танай объектод тохирох шийдлийг хамт тодорхойлъё.", "Let’s define the right solution for your site together.")}
             </h2>
           </div>
           <PillButton href={localize(lang, "/contact")} className="shrink-0">{t("Бидэнтэй холбогдох", "Talk to our team")}</PillButton>

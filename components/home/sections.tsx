@@ -11,6 +11,7 @@ import { ShieldPlusBanner } from "@/components/brand/shield-plus-banner";
 import { BlurUntilLaunch, ComingSoonGate } from "@/components/brand/coming-soon-gate";
 import { CtaZoom } from "@/components/ui/cta-zoom";
 import { SectorScene } from "@/components/visuals/sector-scene";
+import { SectorTabs } from "@/components/home/sector-tabs";
 import { getContact, getLeaders } from "@/lib/site-data";
 import { listPosts, newsDate } from "@/lib/news";
 import { companyStatement, homeContent } from "@/lib/content/home";
@@ -275,33 +276,25 @@ async function HomeExecutive({ lang }: { lang: Lang }) {
 function HomeSectors({ lang }: { lang: Lang }) {
   const t = tr(lang);
   const { SECTORS } = homeContent(lang);
+  // each sector links to the solution it uses most
+  const links: Record<string, string> = { residential: "/products/smart-hoa", office: "/products#services", retail: "/products/smart-parking" };
   return (
     <section id="sectors" className="container-x pb-24">
-      <Reveal className="mb-10 max-w-2xl">
-        <span className="eyebrow">{t("Хэрэглээний салбарууд", "Industries")}</span>
-        <h2 className={`${H2} mt-4`}>{t("Хаана ашиглагдах вэ?", "Where is it used?")}</h2>
+      <Reveal className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span className="eyebrow">{t("Хэрэглээний салбарууд", "Industries")}</span>
+          <h2 className={`${H2} mt-4`}>{t("Хаана ашиглагдах вэ?", "Where is it used?")}</h2>
+        </div>
+        <p className="max-w-sm text-body-md text-muted">
+          {t("Салбараа сонгоод, тухайн орчинд манай шийдэл хэрхэн ажилладгийг харна уу.", "Pick a sector to see how our solutions work there.")}
+        </p>
       </Reveal>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {SECTORS.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.06} className="sn-lift group flex flex-col overflow-hidden rounded-[26px] bg-card dark:border dark:border-line">
-            <div className="relative">
-              <SectorScene variant={p.scene} />
-              <span className="absolute left-4 top-4 rounded-full bg-white/10 px-3 py-1 text-label-sm font-bold uppercase text-white ring-1 ring-white/15">
-                {p.tag}
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col gap-3 p-7">
-              <h3 className="text-[1.35rem] font-semibold tracking-tight text-ink">{p.title}</h3>
-              <p className="text-body-md text-muted">{p.description}</p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-3">
-                {p.uses.map((u) => (
-                  <li key={u} className="rounded-full bg-brand/10 px-3 py-1 text-label-md font-semibold text-accent">{u}</li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal variant="zoom">
+        <SectorTabs
+          items={SECTORS.map((s) => ({ title: s.title, description: s.description, uses: s.uses, href: links[s.scene] ?? "/products" }))}
+          scenes={SECTORS.map((s) => <SectorScene key={s.scene} variant={s.scene} className="h-full w-full" fit="meet" />)}
+        />
+      </Reveal>
     </section>
   );
 }

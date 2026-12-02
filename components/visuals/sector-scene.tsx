@@ -50,12 +50,12 @@ function Drone({ path, dur = "9s" }: { path: string; dur?: string }) {
 }
 
 /** Coded, animated sector illustration (blueprint style) — replaces stock/AI photos. */
-export function SectorScene({ variant }: { variant: SceneVariant }) {
+export function SectorScene({ variant, className = "h-60", fit = "slice" }: { variant: SceneVariant; className?: string; fit?: "slice" | "meet" }) {
   return (
-    <div className="relative h-60 overflow-hidden bg-[#08131F]">
+    <div className={`relative overflow-hidden bg-[#08131F] ${className}`}>
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,194,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(0,194,255,0.07)_1px,transparent_1px)] [background-size:24px_24px]" />
       <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_100%,rgba(0,180,216,0.22),transparent_70%)]" />
-      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
+      <svg viewBox="0 0 400 240" preserveAspectRatio={`xMidYMid ${fit}`} className="absolute inset-0 h-full w-full" aria-hidden>
         <line x1="0" y1="206" x2="400" y2="206" stroke={LINE} strokeWidth={1.5} />
 
         {variant === "residential" && (
