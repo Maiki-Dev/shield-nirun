@@ -25,6 +25,9 @@ export function localize(lang: Lang, href: string): string {
 /** Splits a browser pathname into its locale and the locale-free path ("/en/about" → ["en", "/about"]). */
 export function splitPath(pathname: string): [Lang, string] {
   if (pathname === "/en" || pathname.startsWith("/en/")) return ["en", pathname.slice(3) || "/"];
+  // Server prerender sees the middleware-rewritten "/mn/..." path, the browser sees "/...": treat both the same
+  // so client components (e.g. the navbar's active link) hydrate without a mismatch.
+  if (pathname === "/mn" || pathname.startsWith("/mn/")) return ["mn", pathname.slice(3) || "/"];
   return ["mn", pathname || "/"];
 }
 

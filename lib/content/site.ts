@@ -87,3 +87,6 @@ export const footerPages = (lang: Lang): NavItem[] => {
 
 /** Shield+ — Shield Nirun's new umbrella brand (launch date confirmed by Shield Nirun). Ulaanbaatar time. */
 export const SHIELD_PLUS = { launch: "2026-11-11T11:11:00+08:00" } as const;
+
+/** New Year season decoration window (Ulaanbaatar time). Outside it the site looks as usual — no redeploy needed. */
+export const NEW_YEAR = { year: 2027, from: "2026-12-01T00:00:00+08:00", to: "2027-01-15T00:00:00+08:00" } as const;

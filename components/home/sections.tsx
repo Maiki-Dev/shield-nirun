@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, BrainCircuit, CircleCheck, Flag, Phone, ScanFace, TriangleAlert,
+  ArrowRight, ArrowUpRight, BrainCircuit, CircleCheck, Flag, Phone, ScanFace, Snowflake, TriangleAlert,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { LeadershipPortraits } from "@/components/home/leadership-portraits";
@@ -12,9 +12,11 @@ import { BlurUntilLaunch, ComingSoonGate } from "@/components/brand/coming-soon-
 import { CtaZoom } from "@/components/ui/cta-zoom";
 import { SectorScene } from "@/components/visuals/sector-scene";
 import { SectorTabs } from "@/components/home/sector-tabs";
+import { NewYearDecor } from "@/components/home/new-year-decor";
 import { getContact, getLeaders } from "@/lib/site-data";
 import { listPosts, newsDate } from "@/lib/news";
 import { companyStatement, homeContent } from "@/lib/content/home";
+import { NEW_YEAR } from "@/lib/content/site";
 import { localize, tr, type Lang } from "@/lib/i18n";
 
 const H2 = "text-[clamp(2.1rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-ink";
@@ -35,10 +37,23 @@ export async function HomeHero({ lang }: { lang: Lang }) {
         className="sn-mark pointer-events-none absolute left-1/2 top-[8%] w-[min(900px,140vw)] max-w-none -translate-x-1/2 opacity-[0.05] will-change-transform"
       />
 
+      {/* New Year season only (see NEW_YEAR): two slow layers of falling snow, CSS only */}
+      <div aria-hidden className="sn-ny pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="sn-snow sn-snow-a" />
+        <div className="sn-snow sn-snow-b" />
+      </div>
+      <NewYearDecor />
+
       <div className="container-x relative flex flex-col items-center text-center">
-        <span className="sn-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-label-md text-slate-300">
+        <span className="sn-ny-off sn-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-label-md text-slate-300">
           <img src="/images/mark.png" alt="" aria-hidden className="h-6 w-6" />
           {t("Shield Nirun · Хамгаалалтын технологи", "Shield Nirun · Security technology")}
+        </span>
+        <span className="sn-ny sn-fade items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-label-md text-slate-300">
+          <span className="sn-ny-icon grid h-6 w-6 place-items-center rounded-full">
+            <Snowflake className="h-3.5 w-3.5" aria-hidden />
+          </span>
+          {t(`Шинэ оны мэнд хүргэе! · ${NEW_YEAR.year}`, `Happy New Year ${NEW_YEAR.year}`)}
         </span>
 
         <h1 className="sn-fade mt-7 max-w-5xl text-[clamp(2.6rem,7.2vw,5.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">

@@ -7,6 +7,7 @@ import { LangProvider } from "@/components/lang-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { NEW_YEAR } from "@/lib/content/site";
 import { LOCALES, SITE_URL, alternates, isLang, tr, type Lang } from "@/lib/i18n";
 import "../globals.css";
 
@@ -50,7 +51,12 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
     <html lang={lang} suppressHydrationWarning className={manrope.variable}>
       <body>
         {/* Lets CSS hide reveal-on-scroll elements before first paint only when JS is running. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-sn-js','')" }} />
+        {/* Seasonal flag is set before first paint from the visitor's clock, so static pages switch on/off by themselves. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(d,n){d.setAttribute('data-sn-js','');n=Date.now();if(n>=${Date.parse(NEW_YEAR.from)}&&n<${Date.parse(NEW_YEAR.to)})d.setAttribute('data-sn-season','ny')})(document.documentElement)`,
+          }}
+        />
         <Script id="google-tag-init" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
