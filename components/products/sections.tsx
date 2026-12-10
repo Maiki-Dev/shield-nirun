@@ -104,8 +104,8 @@ async function Services({ lang }: P) {
             </span>
             <h3 className="text-[1.25rem] font-semibold tracking-tight text-ink">{sv.title}</h3>
             <p className="flex-1 text-body-sm text-muted">{sv.text}</p>
-            <Link href={localize(lang, `/products/services/${sv.slug}`)} aria-label={`${sv.title} · ${t("Танилцуулга үзэх", "View service details")}`} className="inline-flex items-center gap-1.5 text-label-lg font-bold text-accent after:absolute after:inset-0 after:rounded-[inherit] hover:underline">
-              {t("Танилцуулга үзэх", "View service details")} <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <Link href={localize(lang, sv.key === "software" ? "/projects" : `/products/services/${sv.slug}`)} aria-label={`${sv.title} · ${sv.key === "software" ? t("Төслүүд үзэх", "View our projects") : t("Танилцуулга үзэх", "View service details")}`} className="inline-flex items-center gap-1.5 text-label-lg font-bold text-accent after:absolute after:inset-0 after:rounded-[inherit] hover:underline">
+              {sv.key === "software" ? t("Хийсэн төслүүд үзэх", "View our projects") : t("Танилцуулга үзэх", "View service details")} <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Reveal>
         ))}

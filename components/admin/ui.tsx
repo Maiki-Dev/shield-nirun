@@ -47,7 +47,7 @@ export function StatusBadge({ status }: { status: LeadStatus }) {
   return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-label-sm font-bold ${STATUS_CLS[status]}`}>{STATUS_LABEL[status]}</span>;
 }
 
-export const SOURCE_LABEL = { CONTACT: "Холбоо барих", DEMO: "Үнэгүй хэмжилт" } as const;
+export const SOURCE_LABEL = { CONTACT: "Холбоо барих", DEMO: "Үнэгүй хэмжилт", PROJECT: "Вэб захиалга" } as const;
 
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="rounded-2xl bg-soft/60 px-6 py-10 text-center text-body-md text-muted">{children}</p>;

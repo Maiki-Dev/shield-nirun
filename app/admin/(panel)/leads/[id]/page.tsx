@@ -27,7 +27,7 @@ export default async function LeadPage({ params }: { params: { id: string } }) {
     ["Байгууллага / объект", lead.organization ?? "—"],
     ["Маягт", SOURCE_LABEL[lead.source]],
     ["Сонирхол", lead.interests.join(", ") || "—"],
-    ["Хэмжээ", lead.scale ?? "—"],
+    [lead.source === "PROJECT" ? "Төсөв" : "Хэмжээ", lead.scale ?? "—"],
     ["Хэл", lead.locale === "en" ? "Англи" : "Монгол"],
     ["Ирсэн", fmtDate(lead.createdAt)],
   ];

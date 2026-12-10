@@ -12,7 +12,7 @@ const text = (max: number) => z.string().trim().max(max);
 const optional = (max: number) => text(max).optional().transform((v) => (v ? v : undefined));
 
 const schema = z.object({
-  source: z.enum(["CONTACT", "DEMO"]),
+  source: z.enum(["CONTACT", "DEMO", "PROJECT"]),
   locale: z.enum(["mn", "en"]).default("mn"),
   name: text(120).min(2),
   organization: optional(160),

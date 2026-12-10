@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 /** Builds the lead payload from a public form (renaming form-specific fields) and submits it. */
 export async function sendLead(
   formEl: HTMLFormElement,
-  source: "CONTACT" | "DEMO",
+  source: "CONTACT" | "DEMO" | "PROJECT",
   lang: Lang,
   rename: Record<string, string> = {},
 ): Promise<LeadResult> {

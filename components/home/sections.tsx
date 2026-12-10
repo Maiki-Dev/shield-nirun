@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { SheetRibbons } from "@/components/ui/gift-ribbon";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, CircleCheck, Flag, Phone, ScanFace, Snowflake, TriangleAlert,
@@ -390,6 +391,7 @@ async function HomeNews({ lang }: { lang: Lang }) {
 export function HomeSheet({ lang }: { lang: Lang }) {
   return (
     <div className="relative z-[3] -mt-16 overflow-x-clip rounded-t-[40px] bg-sheet">
+      <SheetRibbons />
       <HomeIntro lang={lang} />
       <HomeTech lang={lang} />
       <HomeMarquee lang={lang} />

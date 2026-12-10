@@ -39,6 +39,8 @@ export default async function ServicePage({ params }: Props) {
   const service = (await getServices(lang)).find((item) => item.slug === params.service);
   if (!service) notFound();
   const details = serviceDetails(lang, service.slug);
+  /** Software & web development leads to the portfolio and the web order form instead of /contact. */
+  const isSoftware = service.key === "software";
   const [image, ...gallery] = service.key === "door"
     ? [ACCESS_CONTROL_PHOTO, ...service.images.filter((src) => src !== ACCESS_CONTROL_PHOTO)]
     : service.images.length
@@ -57,10 +59,21 @@ export default async function ServicePage({ params }: Props) {
         description={service.text}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <PillButton href={localize(lang, "/contact")}>{t("Зөвлөгөө авах", "Talk to our team")}</PillButton>
-          <a href="#service-scope" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-label-lg font-semibold text-white transition-colors hover:border-white/40">
-            {t("Үйлчилгээний хүрээ", "Explore the service")} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          {isSoftware ? (
+            <>
+              <PillButton href={localize(lang, "/projects") + "#order"}>{t("Вэб захиалах", "Order a website")}</PillButton>
+              <Link href={localize(lang, "/projects")} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-label-lg font-semibold text-white transition-colors hover:border-white/40">
+                {t("Хийсэн төслүүд үзэх", "View our projects")} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <PillButton href={localize(lang, "/contact")}>{t("Зөвлөгөө авах", "Talk to our team")}</PillButton>
+              <a href="#service-scope" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-label-lg font-semibold text-white transition-colors hover:border-white/40">
+                {t("Үйлчилгээний хүрээ", "Explore the service")} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </>
+          )}
         </div>
       </PageHero>
       <Sheet>
@@ -171,7 +184,9 @@ export default async function ServicePage({ params }: Props) {
               <h2 className="mt-2 text-headline-md font-semibold text-ink">{t("Төслөө хамтдаа ярилцъя.", "Let's talk about your project.")}</h2>
               <p className="mt-1 text-body-sm text-muted">{t("Танд тохирох шийдлийн талаар манай багтай холбогдоорой.", "Tell us what you need and our team will help you explore the right approach.")}</p>
             </div>
-            <PillButton href={localize(lang, "/contact")}>{t("Холбоо барих", "Get in touch")}</PillButton>
+            <PillButton href={localize(lang, isSoftware ? "/projects" : "/contact") + (isSoftware ? "#order" : "")}>
+              {isSoftware ? t("Вэб захиалах", "Order a website") : t("Холбоо барих", "Get in touch")}
+            </PillButton>
           </section>
 
           {relatedServices.length > 0 && (

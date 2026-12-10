@@ -12,6 +12,7 @@ export const navItems = (lang: Lang): NavItem[] => {
     { label: t("Нүүр хуудас", "Home"), href: "/" },
     { label: t("Бүтээгдэхүүн", "Products"), href: "/products" },
     { label: "Shield+", href: "/products/shield-plus" },
+    { label: t("Төслүүд", "Projects"), href: "/projects" },
     {
       label: t("Бидний тухай", "About us"),
       href: "/about",
@@ -55,6 +56,7 @@ export const footerSolutions = (lang: Lang): NavItem[] => {
   const t = tr(lang);
   return [
     { label: "Shield+", href: "/products/shield-plus" },
+    { label: t("Төслүүд", "Projects"), href: "/projects" },
     { label: t("Ухаалаг зогсоолын систем", "Smart parking system"), href: "/products/smart-parking" },
     { label: t("SHIELD+ СӨХ систем", "SHIELD+ HOA system"), href: "/products/smart-hoa" },
     { label: t("AI камер & дрон", "AI cameras & drones"), href: "/#solutions" },

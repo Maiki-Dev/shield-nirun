@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { SheetRibbons } from "@/components/ui/gift-ribbon";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -56,7 +57,12 @@ export function PageHero({ lang, crumb, parent, eyebrow, title, description, chi
 
 /** Light content sheet with 40px top radius that overlaps the dark hero. */
 export function Sheet({ children }: { children: ReactNode }) {
-  return <div className="relative z-[3] -mt-16 overflow-x-clip rounded-t-[40px] bg-sheet">{children}</div>;
+  return (
+    <div className="relative z-[3] -mt-16 overflow-x-clip rounded-t-[40px] bg-sheet">
+      <SheetRibbons />
+      {children}
+    </div>
+  );
 }
 
 /** Big section heading used inside sheets. */

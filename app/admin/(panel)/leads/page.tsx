@@ -58,6 +58,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
             <option value="">Бүх маягт</option>
             <option value="CONTACT">{SOURCE_LABEL.CONTACT}</option>
             <option value="DEMO">{SOURCE_LABEL.DEMO}</option>
+            <option value="PROJECT">{SOURCE_LABEL.PROJECT}</option>
           </select>
           <button className="btn-primary !rounded-full !px-6 !py-2.5">Хайх</button>
         </form>

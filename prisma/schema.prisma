@@ -45,6 +45,7 @@ model Session {
 enum LeadSource {
   CONTACT // contact page form
   DEMO    // products page "free survey" form
+  PROJECT // /projects page web order form
 }
 
 enum LeadStatus {
