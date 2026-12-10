@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Globe, LayoutDashboard, MessagesSquare, Server, Users } from "lucide-react";
 import { PageHero, Sheet, SheetHeading } from "@/components/ui/page-hero";
-import { GiftRibbon } from "@/components/ui/gift-ribbon";
+import { PineCorner } from "@/components/ui/pine-corner";
 import { Reveal } from "@/components/ui/reveal";
 import { WebOrderForm } from "@/components/projects/order-form";
 import { projectsContent, type Project } from "@/lib/content/projects";
@@ -76,8 +76,8 @@ function FeaturedProjectCard({ project, lang }: { project: Project; lang: Lang }
       href={localize(lang, `/projects/${project.id}`)}
       className="group dark relative mb-6 grid overflow-hidden rounded-[30px] bg-[#070F19] text-ink shadow-[0_24px_60px_rgba(11,25,44,0.18)] lg:grid-cols-[1.05fr_1fr]"
     >
-      <GiftRibbon corner="tr" />
-      <GiftRibbon corner="br" />
+      <PineCorner corner="tr" />
+      <PineCorner corner="br" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_100%_100%,rgba(0,180,216,0.3)_0%,rgba(0,180,216,0)_70%)]" />
       <div className="relative flex flex-col gap-5 p-8 sm:p-10 lg:p-12">
         <div className="flex flex-wrap gap-2">

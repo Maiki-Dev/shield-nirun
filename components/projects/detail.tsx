@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PageHero, Sheet } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
-import { GiftRibbon } from "@/components/ui/gift-ribbon";
+import { PineCorner } from "@/components/ui/pine-corner";
 import { ProjectBadges } from "@/components/projects/sections";
 import type { Project } from "@/lib/content/projects";
 import { localize, tr, type Lang } from "@/lib/i18n";
@@ -185,7 +185,7 @@ function BrowserFrame({ img, label, eager, ribbon }: { img: { src: string; alt: 
         <span aria-hidden className="w-[42px]" />
       </div>
       <img src={img.src} alt={img.alt} loading={eager ? undefined : "lazy"} className="block w-full" />
-      {ribbon && <><GiftRibbon corner="tr" /><GiftRibbon corner="bl" /></>}
+      {ribbon && <><PineCorner corner="tr" /><PineCorner corner="bl" /></>}
     </div>
   );
 }

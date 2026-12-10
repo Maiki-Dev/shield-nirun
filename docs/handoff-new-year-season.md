@@ -54,7 +54,7 @@ The `--ny-*` tokens exist only while the season is on. Use them as `rgb(var(--ny
 | Component | Variant | Props | Notes |
 |-----------|---------|-------|-------|
 | Garland | — | — | `body::before`, `position: fixed`, top, full width, **6px** tall, `z-index: 60` (above the navbar's `z-50`). Repeating 54px tile with 2px-radius beads at x = 6 / 24 / 42px in gold / #00C2FF / #fff. Shows on every public page. |
-| Season badge | `.sn-ny` (replaces `.sn-ny-off`) | — | Same pill as the default badge: `rounded-full`, `border-white/10`, `bg-white/[0.04]`, `py-1.5 pl-1.5 pr-4`, `gap-2`. Leading 24px (`h-6 w-6`) circle `.sn-ny-icon` with background gold at 18% and a gold 14px (`h-3.5`) lucide `Snowflake`. The copy is in the table below. |
+| Season badge | `.sn-ny` (replaces `.sn-ny-off`) | — | Live countdown (`components/home/new-year-countdown.tsx`, the only client JS in the season theme): ticks every second, digits in gold. Same pill as the default badge: `rounded-full`, `border-white/10`, `bg-white/[0.04]`, `py-1.5 pl-1.5 pr-4`, `gap-2`. Leading 24px (`h-6 w-6`) circle `.sn-ny-icon` with background gold at 18% and a gold 14px (`h-3.5`) lucide `Snowflake`. The copy is in the table below. |
 | `Bauble` | 6 instances | `len` (string px), `r` (radius px), `c` (colour) | SVG `(2r+4) × (len+2r+6)`. 1px string in white at 25%, 6×5 cap `#CBD5E1` with `rx 1`, a ball, and a highlight at 0.28r with opacity 0.55. |
 | `FirTree` | left / right | `className` | viewBox `0 0 100 190`. Three tiers, a trunk, a gold star, three cyan garland swoops (stroke 1.5, opacity 0.45), and 10 lights (r 2.6) that twinkle with staggered delays. |
 | Snow | `a` (near), `b` (far) | — | Tiled radial-gradient dots. Layer **a**: 260px tile, 4 flakes (1.2–2px), opacity 0.55. Layer **b**: 420px tile, 3 flakes (2.2–3px), opacity 0.3, `blur(0.6px)`. Each layer is one tile taller than the hero, so the loop is seamless. |
@@ -76,8 +76,8 @@ The baubles stay in the outer 25% on each side, so the centred headline is never
 
 | Locale | Default badge (`.sn-ny-off`) | Season badge (`.sn-ny`) |
 |--------|-----------------------------|-------------------------|
-| mn | Shield Nirun · Хамгаалалтын технологи | Шинэ оны мэнд хүргэе! · {year} |
-| en | Shield Nirun · Security technology | Happy New Year {year} |
+| mn | Shield Nirun · Хамгаалалтын технологи | Шинэ он гарахад {d} өдөр {hh:mm:ss} → Jan 1 00:00 (UB) хойш: Шинэ оны мэнд хүргэе! · {year} |
+| en | Shield Nirun · Security technology | New Year {year} in {d}d {hh:mm:ss} → after Jan 1 00:00 (UB): Happy New Year {year} |
 
 `{year}` comes from `NEW_YEAR.year`. The badge is a single line and must not wrap or truncate. The MN string (~28 characters) is the longest. Text, icon, gap and padding together make a pill about 265px wide. At 320px the container leaves only 280px (`px-5`), so the margin is thin: verify on a real device, and if it wraps, drop the "· {year}" suffix below `sm`.
 

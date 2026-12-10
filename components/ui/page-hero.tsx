@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { SheetRibbons } from "@/components/ui/gift-ribbon";
+import { SheetCorners } from "@/components/ui/pine-corner";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -59,7 +59,7 @@ export function PageHero({ lang, crumb, parent, eyebrow, title, description, chi
 export function Sheet({ children }: { children: ReactNode }) {
   return (
     <div className="relative z-[3] -mt-16 overflow-x-clip rounded-t-[40px] bg-sheet">
-      <SheetRibbons />
+      <SheetCorners />
       {children}
     </div>
   );

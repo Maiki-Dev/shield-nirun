@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { SheetRibbons } from "@/components/ui/gift-ribbon";
+import { SheetCorners } from "@/components/ui/pine-corner";
+import { NewYearCountdown } from "@/components/home/new-year-countdown";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, CircleCheck, Flag, Phone, ScanFace, Snowflake, TriangleAlert,
@@ -54,7 +55,7 @@ export async function HomeHero({ lang }: { lang: Lang }) {
           <span className="sn-ny-icon grid h-6 w-6 place-items-center rounded-full">
             <Snowflake className="h-3.5 w-3.5" aria-hidden />
           </span>
-          {t(`Шинэ оны мэнд хүргэе! · ${NEW_YEAR.year}`, `Happy New Year ${NEW_YEAR.year}`)}
+          <NewYearCountdown lang={lang} />
         </span>
 
         <h1 className="sn-fade mt-7 max-w-5xl text-[clamp(2.6rem,7.2vw,5.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
@@ -391,7 +392,7 @@ async function HomeNews({ lang }: { lang: Lang }) {
 export function HomeSheet({ lang }: { lang: Lang }) {
   return (
     <div className="relative z-[3] -mt-16 overflow-x-clip rounded-t-[40px] bg-sheet">
-      <SheetRibbons />
+      <SheetCorners />
       <HomeIntro lang={lang} />
       <HomeTech lang={lang} />
       <HomeMarquee lang={lang} />

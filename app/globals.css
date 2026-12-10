@@ -209,11 +209,7 @@ html.dark[data-sn-season="ny"],
 .sn-sway { transform-origin: 50% 0; }
 @keyframes sn-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes sn-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-/* Gift ribbon tails swing gently from the knot. */
-.sn-tail { transform-box: fill-box; transform-origin: 50% 0; }
-@keyframes sn-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  .sn-tail { animation: sn-tail 3.2s ease-in-out infinite; }
   .sn-sway { animation: sn-sway 4.5s ease-in-out infinite; }
   .sn-twinkle { animation: sn-twinkle 2.4s ease-in-out infinite; }
   .sn-snow-a { animation: sn-snow-a 14s linear infinite; }

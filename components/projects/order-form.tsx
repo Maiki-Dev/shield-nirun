@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
-import { GiftRibbon } from "@/components/ui/gift-ribbon";
+import { PineCorner } from "@/components/ui/pine-corner";
 import { FormSuccess } from "@/components/ui/form-success";
 import { Honeypot } from "@/components/ui/form-honeypot";
 import { leadErrorText, sendLead } from "@/lib/lead-client";
@@ -84,8 +84,9 @@ export function WebOrderForm({ lang }: { lang: Lang }) {
 
   return (
     <Reveal variant="zoom" className="card relative overflow-hidden rounded-[32px] shadow-[0_24px_60px_rgba(11,25,44,0.08)]">
-      <GiftRibbon corner="tr" />
-      <GiftRibbon corner="bl" />
+      {/* smaller here: the full size would cover the first row of options */}
+      <PineCorner corner="tr" className="sm:!h-28 sm:!w-28" />
+      <PineCorner corner="bl" />
       <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]">
         {/* Side panel: what happens next + direct contact */}
         <aside className="dark relative flex flex-col gap-8 overflow-hidden bg-[#070F19] p-8 pb-24 text-ink sm:p-10 sm:pb-28">
